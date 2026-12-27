@@ -1,0 +1,76 @@
+{
+  "name": "@nativescript-community/vite-vue",
+  "version": "3.1.3",
+  "description": "Vue for @nativescript/vite",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/reboot.d.ts",
+      "import": "./dist/runtime/reboot.js",
+      "default": "./dist/runtime/reboot.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.lib.json",
+    "typecheck": "tsc -p tsconfig.spec.json --noEmit",
+    "test": "vitest run"
+  },
+  "nativescript": {
+    "vite": {
+      "flavor": "vue",
+      "config": {
+        "import": "vueConfig",
+        "from": "@nativescript-community/vite-vue"
+      },
+      "buildDependencies": [
+        {
+          "name": "vue-tsc"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.0.5",
+    "@vitejs/plugin-vue-jsx": "^5.1.5",
+    "@vue/compiler-sfc": "^3.5.0"
+  },
+  "peerDependencies": {
+    "@nativescript/vite": ">=8.5.0-next.0",
+    "nativescript-vue": ">=3.1.0",
+    "vite": "^8.3.0",
+    "vue-tsc": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "vue-tsc": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativescript-vue/nativescript-vue.git",
+    "directory": "packages/vite-vue"
+  },
+  "bugs": "https://github.com/nativescript-vue/nativescript-vue/issues",
+  "homepage": "https://github.com/nativescript-vue/nativescript-vue/tree/main/packages/vite-vue#readme",
+  "keywords": [
+    "nativescript",
+    "vue",
+    "vite",
+    "hmr"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

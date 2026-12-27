@@ -37,6 +37,12 @@ function updateJson(path, update) {
 execFileSync('npm', ['version', version, '--no-git-tag-version'], {
   stdio: 'inherit',
 });
+updateJson('packages/vite-vue/package.json', (pkg) => {
+  pkg.version = version;
+});
+updateJson('package-lock.json', (lock) => {
+  lock.packages['packages/vite-vue'].version = version;
+});
 updateJson('packages/template-blank/package.json', (pkg) => {
   pkg.version = version;
   pkg.dependencies['nativescript-vue'] = version;
@@ -51,6 +57,7 @@ git(
   'package-lock.json',
   'packages/template-blank/package.json',
   'packages/stackblitz-template/package.json',
+  'packages/vite-vue/package.json',
 );
 git('commit', '-m', `release: ${version}`);
 git('tag', '-a', `v${version}`, '-m', `v${version}`);

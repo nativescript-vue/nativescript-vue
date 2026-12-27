@@ -40,18 +40,19 @@ jobs:
         run: npm ci
 
       - name: Typecheck
-        run: npm run typecheck
+        run: npm run typecheck --workspaces --include-workspace-root
 
       - name: Format
         run: npm run format:check
 
       - name: Test
-        run: npm test
+        run: npm test --workspaces --include-workspace-root
 
       - name: Build
-        run: npm run build
+        run: npm run build --workspaces --include-workspace-root
 
       - name: Pack (dry run)
         run: |
           npm pack --dry-run
           npm pack --dry-run ./packages/template-blank
+          npm pack --dry-run ./packages/vite-vue
