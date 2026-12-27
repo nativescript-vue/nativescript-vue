@@ -1,7 +1,7 @@
 name: Release
 
-# Stages nativescript-vue and @nativescript-vue/template-blank on npm with
-# provenance when a v* tag is pushed, or when dispatched for an existing tag.
+# Stages nativescript-vue, @nativescript-vue/template-blank and
+# @nativescript-community/vite-vue on npm with provenance when a v* tag is pushed, or when dispatched for an existing tag.
 # Create the tag with `npm run release`. Nothing goes live from CI: a
 # maintainer approves each staged version with 2FA (`npm stage approve`),
 # which is what publishes it.
@@ -11,7 +11,7 @@ name: Release
 # package that failed.
 #
 # Requires, once, outside this file:
-# - npm Trusted Publishing for both packages, pointing at this repository,
+# - npm Trusted Publishing for every package, pointing at this repository,
 #   this workflow file and the `npm` environment, with only the
 #   "stage publish" permission. No npm token is stored anywhere.
 # - The `npm` environment in the repository settings.
@@ -58,16 +58,16 @@ jobs:
         run: node scripts/check-release-version.mjs "$TAG"
 
       - name: Typecheck
-        run: npm run typecheck
+        run: npm run typecheck --workspaces --include-workspace-root
 
       - name: Format
         run: npm run format:check
 
       - name: Test
-        run: npm test
+        run: npm test --workspaces --include-workspace-root
 
       - name: Build
-        run: npm run build
+        run: npm run build --workspaces --include-workspace-root
 
   stage:
     name: Stage ${{ matrix.package.name }}
@@ -81,6 +81,8 @@ jobs:
             directory: .
           - name: '@nativescript-vue/template-blank'
             directory: packages/template-blank
+          - name: '@nativescript-community/vite-vue'
+            directory: packages/vite-vue
     environment:
       name: npm
       url: https://www.npmjs.com/package/${{ matrix.package.name }}?activeTab=versions
@@ -109,7 +111,8 @@ jobs:
         run: npm ci
 
       - name: Build
-        if: matrix.package.directory == '.'
+        if: matrix.package.directory != 'packages/template-blank'
+        working-directory: ${{ matrix.package.directory }}
         run: npm run build
 
       - name: Stage on npm
@@ -162,13 +165,15 @@ jobs:
           {
             echo "## Staged, not published"
             echo
-            echo "Both packages are staged on npm as \`$version\` with dist-tag \`$dist_tag\`."
+            echo "All packages are staged on npm as \`$version\` with dist-tag \`$dist_tag\`."
             echo "To publish, approve each with 2FA from a machine where you are logged in to npm:"
             echo
             echo '```sh'
             echo "npm stage list nativescript-vue"
             echo "npm stage approve <stage-id>"
             echo "npm stage list @nativescript-vue/template-blank"
+            echo "npm stage approve <stage-id>"
+            echo "npm stage list @nativescript-community/vite-vue"
             echo "npm stage approve <stage-id>"
             echo '```'
             echo

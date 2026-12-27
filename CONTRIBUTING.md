@@ -9,6 +9,10 @@ npm run typecheck
 npm run build
 ```
 
+`packages/vite-vue` is `@nativescript-community/vite-vue`, the Vue flavor for
+`@nativescript/vite`. Run its scripts with `-w packages/vite-vue`, or every
+package's with `--workspaces --include-workspace-root`.
+
 The `demo/` app resolves `nativescript-vue` straight from `src/`, so
 `cd demo && ns run ios|android` exercises uncommitted changes.
 
@@ -40,9 +44,9 @@ npm run release -- 3.1.0        # or 3.1.0-beta.1 for a prerelease (npm tag: nex
 git push origin main v3.1.0
 ```
 
-The script bumps `nativescript-vue` and `@nativescript-vue/template-blank`
-together, commits `release: 3.1.0` and creates the tag. The Release workflow
-verifies the tag matches the package versions, runs the checks, stages both
+The script bumps `nativescript-vue`, `@nativescript-vue/template-blank` and
+`@nativescript-community/vite-vue` together, commits `release: 3.1.0` and creates the tag. The Release workflow
+verifies the tag matches the package versions, runs the checks, stages the
 packages from the `npm` environment and creates a draft GitHub release.
 
 To publish what was staged:
@@ -51,6 +55,8 @@ To publish what was staged:
 npm stage list nativescript-vue
 npm stage approve <stage-id>                 # prompts for 2FA
 npm stage list @nativescript-vue/template-blank
+npm stage approve <stage-id>
+npm stage list @nativescript-community/vite-vue
 npm stage approve <stage-id>
 ```
 
